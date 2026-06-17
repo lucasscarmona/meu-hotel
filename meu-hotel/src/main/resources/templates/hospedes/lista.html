@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Hóspedes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Gestão de Hóspedes</h1>
+    <a th:href="@{/hospedes/novo}" class="btn btn-success">Novo Hóspede</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome Completo</th>
+            <th>CPF</th>
+            <th>E-mail</th>
+            <th>Telefone</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="hospede : ${hospedes}">
+            <td th:text="${hospede.id}"></td>
+            <td th:text="${hospede.nomeCompleto}"></td>
+            <td th:text="${hospede.cpf}"></td>
+            <td th:text="${hospede.email}"></td>
+            <td th:text="${hospede.telefone}"></td>
+            <td>
+                <a th:href="@{/hospedes/editar/{id}(id=${hospede.id})}" class="btn">Editar</a>
+                <a th:href="@{/hospedes/inativar/{id}(id=${hospede.id})}" class="btn btn-danger" onclick="return confirm('Deseja inativar este hóspede?')">Inativar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
